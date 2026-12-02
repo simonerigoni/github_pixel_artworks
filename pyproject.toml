@@ -12,6 +12,7 @@ dependencies = ["GitPython>=3.1.0"]
 
 [project.urls]
 Repository = "https://github.com/simonerigoni/github_pixel_artworks"
+Medium = "https://medium.com/@simone-rigoni01/lets-draw-pixel-art-on-the-github-contribution-graph-10cfe4220128"
 
 [dependency-groups]
 dev = [
