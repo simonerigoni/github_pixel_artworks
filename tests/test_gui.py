@@ -576,4 +576,7 @@ class TestPatternControls:
         window._toggle_pattern_text()
         settle(window.root)
 
-        assert window.pattern_text_entry.winfo_ismapped()
+        # Check that the field is packed rather than winfo_ismapped(): on the small CI
+        # display the editor pane is narrower than the pattern bar, and Tk 9.0.5 (Python
+        # 3.15.3) leaves a packed widget unmapped when it does not fit in its parent.
+        assert window.pattern_text_entry.winfo_manager() == "pack"
