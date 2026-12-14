@@ -53,6 +53,7 @@ from .config import (
     MIN_CELL_SIZE,
     MIN_COLUMNS,
     MIN_YEAR,
+    PATTERN_BAR_PADX,
     PATTERN_NAMES,
     PATTERN_TEXT,
     QUEUE_POLL_MS,
@@ -181,9 +182,14 @@ class PixelArtGUI:
         ).pack(side=tk.LEFT, padx=(2, 12))
 
     def _build_pattern_bar(self, parent: ttk.Frame) -> ttk.Frame:
-        """Controls that fill the grid with a generated pattern, then leave it editable."""
+        """Controls that fill the grid with a generated pattern, then leave it editable.
+
+        The controls sit in one row when the bar is wide enough. In a narrow editor
+        pane they wrap onto extra rows, so none of them gets squeezed or hidden.
+        """
         bar = ttk.Frame(parent)
-        ttk.Label(bar, text="Pattern:").pack(side=tk.LEFT)
+        self._pattern_bar = bar
+        self.pattern_label = ttk.Label(bar, text="Pattern:")
         self.pattern_var = tk.StringVar(value=PATTERN_NAMES[0])
         self.pattern_combo = ttk.Combobox(
             bar,
@@ -192,27 +198,60 @@ class PixelArtGUI:
             state="readonly",
             width=max(len(name) for name in GENERATORS),
         )
-        self.pattern_combo.pack(side=tk.LEFT, padx=4)
         self.pattern_combo.bind("<<ComboboxSelected>>", lambda _event: self._toggle_pattern_text())
         self.pattern_text_var = tk.StringVar()
         self.pattern_text_entry = ttk.Entry(bar, textvariable=self.pattern_text_var, width=16)
         self.generate_pattern_button = ttk.Button(
             bar, text="Generate pattern", command=self._on_generate_pattern
         )
-        self.generate_pattern_button.pack(side=tk.LEFT, padx=4)
         self.new_seed_button = ttk.Button(
             bar, text="New seed", command=lambda: self._on_generate_pattern(new_seed=True)
         )
-        self.new_seed_button.pack(side=tk.LEFT)
-        self._toggle_pattern_text()
+        # place() does not size its container, so the bar gets its height from here.
+        self._pattern_bar_rows = 0
+        bar.bind("<Configure>", lambda _event: self._layout_pattern_bar())
+        self._layout_pattern_bar()
         return bar
 
     def _toggle_pattern_text(self) -> None:
         """Show the text field only for the text pattern."""
+        self._layout_pattern_bar()
+
+    def _layout_pattern_bar(self) -> None:
+        """Place the visible pattern controls left to right, wrapping when a row is full.
+
+        place() is used instead of pack or grid: packed controls disappear when the
+        row is too narrow, and grid columns are shared by all rows, so a wide control
+        on one row would widen the rows above it.
+        """
+        bar = self._pattern_bar
+        controls = [self.pattern_label, self.pattern_combo]
         if self.pattern_var.get() == PATTERN_TEXT:
-            self.pattern_text_entry.pack(side=tk.LEFT, padx=4, after=self.pattern_combo)
+            controls.append(self.pattern_text_entry)
         else:
-            self.pattern_text_entry.pack_forget()
+            self.pattern_text_entry.place_forget()
+        controls += [self.generate_pattern_button, self.new_seed_button]
+
+        available = bar.winfo_width()
+        row_height = max(control.winfo_reqheight() for control in controls)
+        # Keep the spacing the bar had with pack: 4 px beside the combobox, the
+        # text field and the Generate pattern button, none beside the label and New seed.
+        spaced = (self.pattern_combo, self.pattern_text_entry, self.generate_pattern_button)
+        x = 0
+        row = 0
+        for control in controls:
+            padx = PATTERN_BAR_PADX if control in spaced else 0
+            width = control.winfo_reqwidth() + 2 * padx
+            if x > 0 and available > 1 and x + width > available:
+                row += 1
+                x = 0
+            # Centre the control vertically in its row, as pack did before.
+            y = row * row_height + (row_height - control.winfo_reqheight()) // 2
+            control.place(x=x + padx, y=y)
+            x += width
+        if row + 1 != self._pattern_bar_rows:
+            self._pattern_bar_rows = row + 1
+            bar.configure(height=(row + 1) * row_height)
 
     def _on_generate_pattern(self, new_seed: bool = False) -> None:
         """Fill the editor with the selected pattern; the user can still paint afterwards."""

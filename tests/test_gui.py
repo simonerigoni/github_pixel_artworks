@@ -576,7 +576,19 @@ class TestPatternControls:
         window._toggle_pattern_text()
         settle(window.root)
 
-        # Check that the field is packed rather than winfo_ismapped(): on the small CI
-        # display the editor pane is narrower than the pattern bar, and Tk 9.0.5 (Python
-        # 3.15.3) leaves a packed widget unmapped when it does not fit in its parent.
-        assert window.pattern_text_entry.winfo_manager() == "pack"
+        assert window.pattern_text_entry.winfo_ismapped()
+
+    def test_the_text_field_is_usable_on_a_small_window(self, window: gui.PixelArtGUI) -> None:
+        # On the small CI display (800x600) the window is 720x520 and the editor pane
+        # is about 200 px wide, narrower than the pattern bar with the text field.
+        window.pattern_var.set(PATTERN_TEXT)
+        window._toggle_pattern_text()
+        settle(window.root)
+
+        entry = window.pattern_text_entry
+        assert entry.winfo_ismapped()
+        assert entry.winfo_width() >= 100
+        # The buttons after the field must stay reachable too.
+        for button in (window.generate_pattern_button, window.new_seed_button):
+            assert button.winfo_ismapped()
+            assert button.winfo_width() >= button.winfo_reqwidth()
