@@ -6,12 +6,12 @@
 
 A tool that draws pixel art on your GitHub contribution graph. You design a 7-row artwork, one row per weekday and one column per week. The tool then creates empty, backdated commits so that each pixel shows up as a green square on the right day. It comes with a command line interface and a small Tkinter editor.
 
-## Software and libraries
+## Software and Libraries
 
 This project uses Python 3.15 and the most important packages are:
 
-- **GitPython**: git operations and the backdated commits
-- **tkinter** (standard library): the GUI editor
+- [GitPython](https://gitpython.readthedocs.io/): git operations and the backdated commits
+- [tkinter](https://docs.python.org/3/library/tkinter.html) (standard library): the GUI editor
 
 ## Data
 
@@ -160,7 +160,7 @@ The tool handles these by default. It commits on the default branch of a reposit
 
 In the [TODO.md](TODO.md) file you can find the list of tasks and ongoing activities.
 
-## Licensing and acknowledgements
+## Licensing and Acknowledgements
 
 Have a look at [LICENSE.md](LICENSE.md) and many thanks to [jarreed0](https://github.com/jarreed0/contributionartwork) for the inspiration.
 
