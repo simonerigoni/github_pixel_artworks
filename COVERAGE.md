@@ -4,7 +4,7 @@
 | src/github\_pixel\_artworks/art\_repo.py     |      144 |        1 |     99% |
 | src/github\_pixel\_artworks/artwork.py       |       59 |        0 |    100% |
 | src/github\_pixel\_artworks/cli.py           |      141 |        6 |     96% |
-| src/github\_pixel\_artworks/config.py        |      182 |        0 |    100% |
+| src/github\_pixel\_artworks/config.py        |      312 |        0 |    100% |
 | src/github\_pixel\_artworks/dates.py         |       15 |        0 |    100% |
 | src/github\_pixel\_artworks/github.py        |       95 |        0 |    100% |
 | src/github\_pixel\_artworks/gui.py           |      511 |       47 |     91% |
@@ -12,4 +12,4 @@
 | src/github\_pixel\_artworks/painter.py       |      211 |        6 |     97% |
 | src/github\_pixel\_artworks/pattern\_data.py |       17 |        0 |    100% |
 | src/github\_pixel\_artworks/patterns.py      |      430 |       23 |     95% |
-| **TOTAL**                                    | **1850** |   **87** | **95%** |
+| **TOTAL**                                    | **1980** |   **87** | **96%** |

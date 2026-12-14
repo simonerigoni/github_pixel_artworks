@@ -53,7 +53,7 @@ def new_root() -> tk.Tk:
 def app(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Iterator[gui.PixelArtGUI]:
     root = new_root()
     root.withdraw()
-    monkeypatch.setattr(gui, "DATA_DIR", tmp_path / "data")
+    monkeypatch.setattr(gui, "DATA_FOLDER", tmp_path / "data")
     yield gui.PixelArtGUI(root)
     root.destroy()
 
@@ -62,7 +62,7 @@ def app(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Iterator[gui.PixelAr
 def window(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Iterator[gui.PixelArtGUI]:
     """The editor shown on screen, as a user sees it."""
     root = new_root()
-    monkeypatch.setattr(gui, "DATA_DIR", tmp_path / "data")
+    monkeypatch.setattr(gui, "DATA_FOLDER", tmp_path / "data")
     app = gui.PixelArtGUI(root)
     settle(root)
     yield app
@@ -194,7 +194,7 @@ class TestDrawingFiles:
         assert app.grid == saved
 
     def test_levels_above_four_are_kept_and_shown_darkest(self, app: gui.PixelArtGUI) -> None:
-        (gui.DATA_DIR / "deep.txt").write_text("9\n" * 7, encoding="utf-8")
+        (gui.DATA_FOLDER / "deep.txt").write_text("9\n" * 7, encoding="utf-8")
 
         load(app, "deep.txt")
 
@@ -218,7 +218,7 @@ class TestDrawingFiles:
 
         app._save_drawing()
 
-        assert (gui.DATA_DIR / "ok.txt").exists()
+        assert (gui.DATA_FOLDER / "ok.txt").exists()
 
 
 def test_art_branch_follows_the_year_until_renamed(app: gui.PixelArtGUI) -> None:
@@ -465,7 +465,7 @@ class TestLayout:
         self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
     ) -> None:
         root = new_root()
-        monkeypatch.setattr(gui, "DATA_DIR", tmp_path / "data")
+        monkeypatch.setattr(gui, "DATA_FOLDER", tmp_path / "data")
         monkeypatch.setattr(root, "winfo_screenwidth", lambda: 1024)
         monkeypatch.setattr(root, "winfo_screenheight", lambda: 600)
 
@@ -484,7 +484,7 @@ class TestTargetDefault:
     ) -> None:
         set_global_git_config("github.user", "octocat")
         monkeypatch.setattr(gui.threading, "Thread", ImmediateThread)
-        monkeypatch.setattr(gui, "DATA_DIR", tmp_path / "data")
+        monkeypatch.setattr(gui, "DATA_FOLDER", tmp_path / "data")
         root = new_root()
         root.withdraw()
 
@@ -499,7 +499,7 @@ class TestTargetDefault:
         self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
     ) -> None:
         monkeypatch.setattr(gui.threading, "Thread", ImmediateThread)
-        monkeypatch.setattr(gui, "DATA_DIR", tmp_path / "data")
+        monkeypatch.setattr(gui, "DATA_FOLDER", tmp_path / "data")
         root = new_root()
         root.withdraw()
 
