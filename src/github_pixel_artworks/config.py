@@ -246,6 +246,8 @@ EDITOR_PANE_MIN_WIDTH = 200
 ACTIONS_PANE_WIDTH = 280
 ACTIONS_PANE_MIN_WIDTH = 240
 """Side panes keep their width when the window is resized; the grid pane absorbs the change."""
+PATTERN_BAR_PADX = 4
+"""Horizontal padding on each side of a control in the pattern bar."""
 DRAWING_BUTTON_WIDTH = 7
 """Characters; keeps Load, Delete and Refresh on one row of the drawings pane."""
 HINT_PADDING = 24
