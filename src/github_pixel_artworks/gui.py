@@ -34,7 +34,7 @@ from .config import (
     CELL_OUTLINE,
     CELL_SIZE,
     DARK_LEVEL_TEXT_FROM,
-    DATA_DIR,
+    DATA_FOLDER,
     DAYS_PER_WEEK,
     DEFAULT_COLUMNS,
     DRAWING_BUTTON_WIDTH,
@@ -91,7 +91,7 @@ class PixelArtGUI:
         self._ui_queue: queue.Queue[Callable[[], object]] = queue.Queue()
         self._detected_users: queue.Queue[tuple[str, str]] = queue.Queue()
 
-        DATA_DIR.mkdir(exist_ok=True)
+        DATA_FOLDER.mkdir(exist_ok=True)
         self._build_toolbar()
         self._build_panes()
         self._build_status_bar()
@@ -291,7 +291,7 @@ class PixelArtGUI:
         self._panes.bind("<ButtonRelease-1>", lambda _event: self._fit_panes(), add="+")
 
     def _build_drawings_pane(self, parent: ttk.PanedWindow) -> ttk.LabelFrame:
-        pane = ttk.LabelFrame(parent, text=f"Saved in {DATA_DIR}/", padding=6)
+        pane = ttk.LabelFrame(parent, text=f"Saved in {DATA_FOLDER}/", padding=6)
         self.drawings_list = tk.Listbox(pane, height=12, exportselection=False)
         self.drawings_list.pack(fill=tk.BOTH, expand=True)
         self.drawings_list.bind("<Double-Button-1>", lambda _event: self._load_selected())
@@ -337,7 +337,7 @@ class PixelArtGUI:
         actions.bind("<Configure>", self._wrap_hints)
 
         self.filename_var = tk.StringVar(value="my_art")
-        ttk.Label(actions, text=f"Filename in {DATA_DIR}/ (no .txt):").pack(anchor=tk.W)
+        ttk.Label(actions, text=f"Filename in {DATA_FOLDER}/ (no .txt):").pack(anchor=tk.W)
         filename_row = ttk.Frame(actions)
         filename_row.pack(fill=tk.X, pady=2)
         ttk.Entry(filename_row, textvariable=self.filename_var).pack(
@@ -639,7 +639,7 @@ class PixelArtGUI:
 
     def _populate_drawings_list(self) -> None:
         self.drawings_list.delete(0, tk.END)
-        for path in sorted(DATA_DIR.glob("*.txt")):
+        for path in sorted(DATA_FOLDER.glob("*.txt")):
             self.drawings_list.insert(tk.END, path.name)
 
     def _selected_drawing(self) -> str | None:
@@ -651,7 +651,7 @@ class PixelArtGUI:
         if name is None:
             return
         try:
-            self.grid = load_grid(drawing_path(DATA_DIR, name))
+            self.grid = load_grid(drawing_path(DATA_FOLDER, name))
         except (OSError, ValueError) as error:
             messagebox.showerror("Load error", str(error))
             return
@@ -664,14 +664,14 @@ class PixelArtGUI:
         if name is None or not messagebox.askyesno("Delete", f"Delete {name}?"):
             return
         try:
-            drawing_path(DATA_DIR, name).unlink(missing_ok=True)
+            drawing_path(DATA_FOLDER, name).unlink(missing_ok=True)
         except (OSError, ValueError) as error:
             messagebox.showerror("Delete error", str(error))
         self._populate_drawings_list()
 
     def _save_drawing(self) -> None:
         try:
-            path = drawing_path(DATA_DIR, self.filename_var.get())
+            path = drawing_path(DATA_FOLDER, self.filename_var.get())
             save_grid(path, self.grid)
         except (OSError, ValueError) as error:
             messagebox.showerror("Save error", str(error))
