@@ -25,7 +25,7 @@ From the root of the repository, after `uv sync`:
 - `tests/test_painter.py`: the preview, the art commits on the default branch with their UTC day and multiplier, empty commits that keep the staged work, re-runs that add only the missing commits, new art repositories, the identity, the URL-target clones and when they are deleted or kept, and the profile warnings.
 - `tests/test_patterns.py`: the pattern registry, the shape and the seed, and every pattern: mirror, wave, tetris, space invaders, game of life, hearts, stripes, icons and text.
 
-`tests/test_config.py` also has an `if __name__ == "__main__":` block, which is tested too.
+`src/github_pixel_artworks/config.py` also has an `if __name__ == "__main__":` block, which is tested too.
 
 ## Fixtures
 
