@@ -28,7 +28,7 @@ A Python tool that draws pixel art on a GitHub contribution graph by creating em
 
 - Use `uv` for everything: `uv sync`, `uv run pytest`, `uv run ruff check`, `uv run ruff format`, `uv run pyright`.
 - Python 3.15 (`requires-python` and `.python-version`); ruff infers its target from `requires-python`.
-- Pre-commit hooks (`uv-lock`, ruff, ruff format, pyright, pytest + `COVERAGE.md`) must pass. Never use `--no-verify`.
+- Pre-commit hooks (`uv-lock`, ruff, ruff format, pyright, pytest + `tests/COVERAGE.md`) must pass. Never use `--no-verify`.
 - CI calls `simonerigoni/github/.github/workflows/python-uv-ci.yml` (pinned to v1.3). `pytest-xvfb` gives the GUI tests a display there.
 
 ## Conventions
