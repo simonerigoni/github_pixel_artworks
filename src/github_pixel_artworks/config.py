@@ -20,6 +20,8 @@ from .pattern_data import PATTERN_ICON_NATURE_SPRITES as PATTERN_ICON_NATURE_SPR
 from .pattern_data import PATTERN_INVADER_SPRITES as PATTERN_INVADER_SPRITES
 from .pattern_data import TETROMINOES as TETROMINOES
 
+PROJECT_NAME = "github_pixel_artworks"
+
 # Artwork grid and intensity levels ------------------------------------------
 
 DAYS_PER_WEEK = 7
@@ -294,6 +296,7 @@ DIAGRAM_LEGEND = (
 
 if __name__ == "__main__":
     print("Config")
+    print(f"{PROJECT_NAME = }")
     print(f"{PATTERN_FONT = }")
     print(f"{PATTERN_FONT_GAP = }")
     print(f"{PATTERN_FONT_HEIGHT = }")
