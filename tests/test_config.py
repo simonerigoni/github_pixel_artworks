@@ -8,6 +8,7 @@ from github_pixel_artworks import config
 
 # Printed by `python -m github_pixel_artworks.config`, in definition order.
 CONSTANTS = [
+    "PROJECT_NAME",
     "PATTERN_FONT",
     "PATTERN_FONT_GAP",
     "PATTERN_FONT_HEIGHT",
